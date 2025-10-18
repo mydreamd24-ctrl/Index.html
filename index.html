@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>টেক বাই ashraful — ফাইল আনলক</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --card:#fff;
+    --primary-color: #0ea5e9;
+    --accent-color: #448aff;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Noto Sans Bengali',sans-serif;background:var(--bg);color:#0f172a}
+  header{padding:18px 14px;background:linear-gradient(135deg, var(--primary-color), var(--accent-color));color:#fff}
+  header h1{margin:0;font-size:24px;font-weight:bold;letter-spacing:0.2px}
+  header p{margin:6px 0 0;font-size:13px;opacity:0.95}
+  .wrap{max-width:920px;margin:14px auto;padding:0 12px}
+  .slider-container {max-width: 920px; margin: 14px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(2,6,23,0.08); position: relative;}
+  .slider {display: flex; transition: transform 0.5s ease-in-out;}
+  .slider .slide {min-width: 100%; box-sizing: border-box;}
+  .slider .slide img {width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 16 / 8;}
+  .slider-dots {position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;}
+  .dot {width: 10px; height: 10px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.6); cursor: pointer; transition: background-color 0.3s;}
+  .dot.active {background-color: white;}
+  .search{display:flex;gap:8px;max-width: 920px;margin: 16px auto 0;padding: 0 12px;}
+  .search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid transparent;font-size:15px}
+  .search button{padding:10px 14px;border-radius:12px;border:0;background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff;cursor:pointer}
+  .sticky-ad-banner {max-width: 920px; margin: 14px auto; padding: 0 12px; text-align: center; display: flex; justify-content: center;}
+  .section-header {background: var(--card); padding: 12px; border-radius: 12px; box-shadow: 0 6px 18px rgba(2,6,23,0.04);}
+  .section-title {font-size: 20px; font-weight: 700; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--primary-color);}
+  .filters{display:flex; gap:10px; flex-wrap:wrap;}
+  .filter-btn{padding: 8px 16px; border: none; border-radius: 20px; background-color: #f1f5f9; color: #334155; cursor:pointer; font-weight:600; font-size:14px; transition: all .2s;}
+  .filter-btn.active{background: var(--primary-color); color:#fff;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px; margin-top: 12px;}
+  .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,0.06);display:flex;flex-direction:column}
+  .card .media{height:140px;background:#eee;display:flex;align-items:center;justify-content:center}
+  .card .media img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:12px;flex:1;display:flex;flex-direction:column}
+  .title{font-weight:700;margin:0 0 6px;font-size:15px}
+  .desc{font-size:13px;color:#374151;margin-bottom:8px;min-height:36px}
+  .progress-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .counter{background:#eef2ff;color:#1e3a8a;padding:6px 10px;border-radius:10px;font-weight:700}
+  .required{margin-left:auto;color:var(--muted);font-size:13px}
+  .actions{display:flex;flex-direction:column;gap:8px; margin-top: auto;}
+  .unlock-btn{padding:16px 18px;font-size:17px;font-weight:800;border-radius:12px;color:#fff;border:0;cursor:pointer;width:100%;background:linear-gradient(90deg,#f97316,#ef4444);box-shadow:0 8px 20px rgba(239,68,68,0.18);}
+  pre.codebox{background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px;font-family:ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+  .copy-btn, .download-btn{background:#10b981;color:#fff; padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700; text-align:center; text-decoration: none;}
+  .download-btn{background:#06b6d4;}
+  .modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+  .modal .panel{width:100%;max-width:520px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 20px 40px rgba(2,6,23,0.4)}
+  .modal .ad-container{margin-top:10px; height: 250px; width: 100%; display:flex; justify-content:center; align-items:center; border: 1px solid #eee; border-radius: 8px; overflow: hidden;}
+  .modal .ad-container iframe { width: 100%; height: 100%; border: none; }
+  .modal .meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+  .modal .timer{font-weight:800}
+  .modal .btn{margin-top:12px;width:100%;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,#06b6d4,#3b82f6);color:#fff;font-weight:800;cursor:pointer}
+  .empty{padding:18px;text-align:center;color:var(--muted);background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.04)}
+</style>
+</head>
+<body>
+<header>
+  <h1>টেক বাই ashraful</h1>
+  <p>বিজ্ঞাপন দেখুন, আনলক করুন এবং বিনামূল্যে ফাইল ডাউনলোড করুন!</p>
+  <div class="search">
+    <input id="q" placeholder="ফাইলের জন্য অনুসন্ধান করুন..." />
+    <button id="searchBtn">Search</button>
+  </div>
+</header>
+
+<div class="sticky-ad-banner">
+  <script type="text/javascript">
+    atOptions = {
+      'key' : '7ab3408745f0e21d6af9bf49418e72cb',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/7ab3408745f0e21d6af9bf49418e72cb/invoke.js"></script>
+</div>
+
+<div class="slider-container">
+  <div class="slider" id="bannerSlider"></div>
+  <div class="slider-dots" id="sliderDots"></div>
+</div>
+
+<div class="wrap">
+  <div class="section-header">
+    <h2 class="section-title">উপলব্ধ ফাইল</h2>
+    <div class="filters" id="categoryFilters"></div>
+  </div>
+  <div id="list" class="grid"></div>
+</div>
+
+<div id="adModal" class="modal" aria-hidden="true">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><strong>বিজ্ঞাপন দেখুন</strong><button id="closeModal" style="background:transparent;border:0;font-size:20px;cursor:pointer">✕</button></div>
+    <div id="adContainer" class="ad-container"></div>
+    <div class="meta"><div>অপেক্ষা করুন: <span id="timer">0</span>s</div></div>
+    <button id="markWatched" class="btn">আমি দেখেছি</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script>
+// --- আপনার দেওয়া নতুন Firebase কনফিগারেশন ---
+const firebaseConfig = {
+  apiKey: "AIzaSyA2jh_Z2tHEtbeha0GOKoQODE5PGad5aKk",
+  authDomain: "my-earning-67493.firebaseapp.com",
+  databaseURL: "https://my-earning-67493-default-rtdb.firebaseio.com",
+  projectId: "my-earning-67493",
+  storageBucket: "my-earning-67493.appspot.com",
+  messagingSenderId: "435507544505",
+  appId: "1:435507544505:web:9eafa2cc0248774ada7668",
+  measurementId: "G-B978ZR523C"
+};
+
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const snippetsRef = database.ref('snippets');
+const bannersRef = database.ref('banners');
+
+let allItems = [];
+let currentCategory = 'All';
+
+function escapeHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderList(searchQuery = '', category = 'All'){
+  const list = document.getElementById('list');
+  const filteredItems = allItems.filter(item => {
+    const matchesSearch = !searchQuery || (item.title + (item.subtitle || '') + (item.description || '')).toLowerCase().includes(searchQuery.toLowerCase());
+    const itemCategory = item.category || 'General';
+    const matchesCategory = category === 'All' || itemCategory === category;
+    return matchesSearch && matchesCategory;
+  });
+  
+  list.innerHTML = '';
+  if(!filteredItems.length){
+    list.innerHTML = '<div class="empty">এই ক্যাটাগরিতে কোনো ফাইল নেই</div>';
+    return;
+  }
+
+  filteredItems.forEach(it => {
+    const views = parseInt(localStorage.getItem('views_'+it.id) || '0',10);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="media"><img src="${it.image || 'https://via.placeholder.com/280x140.png?text=Image'}" alt="${escapeHtml(it.title)}" /></div>
+      <div class="body">
+        <div class="title">${escapeHtml(it.title)}</div>
+        <div class="desc">${escapeHtml(it.description || '')}</div>
+        <div class="progress-row">
+          <div class="counter">🔒 ${views}</div>
+          <div class="required">/${it.requiredAds}</div>
+        </div>
+        <div class="actions" id="actions-${it.id}"></div>
+      </div>
+    `;
+    list.appendChild(card);
+
+    const actions = document.getElementById('actions-'+it.id);
+    if(views >= it.requiredAds){
+      actions.innerHTML = `
+        <pre class="codebox">${escapeHtml(it.code)}</pre>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="copy-btn" style="flex:1;">Copy Code</button>
+          <a href="data:text/plain;charset=utf-8,${encodeURIComponent(it.code)}" download="${escapeHtml(it.filename || 'code.txt')}" class="download-btn" style="flex:1;">Download</a>
+        </div>
+      `;
+      actions.querySelector('.copy-btn').onclick = ()=>{ navigator.clipboard.writeText(it.code); alert('কোড কপি হয়েছে ✅'); };
+    } else {
+      const btn = document.createElement('button');
+      btn.className = 'unlock-btn';
+      btn.textContent = `🔓 আনলক করুন (${views}/${it.requiredAds})`;
+      btn.onclick = ()=> openAd(it);
+      actions.appendChild(btn);
+    }
+  });
+}
+
+const modal = document.getElementById('adModal');
+const markBtn = document.getElementById('markWatched');
+let adTimerInterval = null;
+let currentItem = null;
+
+function openAd(item){
+  currentItem = item;
+  const adContainer = document.getElementById('adContainer');
+  adContainer.innerHTML = '';
+
+  if (item.adLink) {
+    const iframe = document.createElement('iframe');
+    iframe.srcdoc = `<html><head><style>body,html{margin:0;padding:0;display:flex;justify-content:center;align-items:center;text-align:center;}</style></head><body>${item.adLink}</body></html>`;
+    adContainer.appendChild(iframe);
+  } else {
+    adContainer.innerHTML = '<p style="text-align:center;color:#999;">কোনো বিজ্ঞাপন পাওয়া যায়নি</p>';
+  }
+  
+  modal.style.display = 'flex';
+  let t = item.adDuration || 5;
+  const timerEl = document.getElementById('timer');
+  timerEl.textContent = t;
+  markBtn.disabled = true;
+  markBtn.style.opacity = '0.5';
+  
+  clearInterval(adTimerInterval);
+  adTimerInterval = setInterval(()=> {
+    t--;
+    timerEl.textContent = Math.max(0,t);
+    if(t<=0){
+      clearInterval(adTimerInterval);
+      markBtn.disabled = false;
+      markBtn.style.opacity = '1';
+    }
+  },1000);
+}
+
+document.getElementById('closeModal').onclick = () => {
+    modal.style.display = 'none';
+    document.getElementById('adContainer').innerHTML = '';
+    currentItem = null;
+    clearInterval(adTimerInterval);
+};
+
+markBtn.onclick = ()=>{
+  if(!currentItem) return;
+  const key = 'views_'+currentItem.id;
+  let v = parseInt(localStorage.getItem(key) || '0',10) + 1;
+  localStorage.setItem(key, v);
+  document.getElementById('closeModal').click();
+  renderList(document.getElementById('q').value.trim(), currentCategory);
+};
+
+function setupFilters() {
+    const searchInput = document.getElementById('q');
+    document.getElementById('searchBtn').onclick = () => renderList(searchInput.value.trim(), currentCategory);
+    searchInput.addEventListener('keyup', (e) => { if(e.key==='Enter') renderList(e.target.value.trim(), currentCategory); });
+    
+    const categoryFilters = document.getElementById('categoryFilters');
+    if (!categoryFilters.hasAttribute('data-listener')) {
+        categoryFilters.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                currentCategory = e.target.dataset.category;
+                document.querySelector('.filters .active').classList.remove('active');
+                e.target.classList.add('active');
+                renderList(searchInput.value.trim(), currentCategory);
+            }
+        });
+        categoryFilters.setAttribute('data-listener', 'true');
+    }
+}
+
+let slideIndex = 0;
+let slideInterval;
+
+function showSlide(index, totalSlides) {
+    const slider = document.getElementById('bannerSlider');
+    const dots = document.querySelectorAll('.dot');
+    slideIndex = (index + totalSlides) % totalSlides;
+    if(slider) slider.style.transform = `translateX(${-slideIndex * 100}%)`;
+    if(dots.length > 0) {
+      dots.forEach(dot => dot.classList.remove('active'));
+      if (dots[slideIndex]) dots[slideIndex].classList.add('active');
+    }
+}
+
+function startSlider(totalSlides) {
+    clearInterval(slideInterval);
+    slideInterval = setInterval(() => {
+        showSlide(slideIndex + 1, totalSlides);
+    }, 4000);
+}
+
+function loadBanners() {
+    const slider = document.getElementById('bannerSlider');
+    const sliderDots = document.getElementById('sliderDots');
+    bannersRef.on('value', (snapshot) => {
+        const banners = snapshot.val() || {};
+        const bannerArray = Object.values(banners).filter(b => b && b.imageUrl);
+        
+        if (bannerArray.length > 0) {
+            slider.innerHTML = bannerArray.map(banner => `<a href="${banner.imageUrl}" target="_blank" class="slide"><img src="${banner.imageUrl}" alt="Banner"></a>`).join('');
+            sliderDots.innerHTML = bannerArray.map((_, i) => `<div class="dot" data-index="${i}"></div>`).join('');
+            
+            document.querySelectorAll('.dot').forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    showSlide(index, bannerArray.length);
+                    startSlider(bannerArray.length);
+                });
+            });
+            showSlide(0, bannerArray.length);
+            startSlider(bannerArray.length);
+        } else {
+            slider.innerHTML = `<div class="slide"><img src="https://via.placeholder.com/920x400.png?text=Tech+By+Ashraful" alt="Default Banner"></div>`;
+            sliderDots.innerHTML = '';
+        }
+    });
+}
+
+snippetsRef.on('value', (snapshot) => {
+    const data = snapshot.val();
+    allItems = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+    
+    const categories = ['All', 'Course', 'App build', 'App coding', 'General'];
+    document.getElementById('categoryFilters').innerHTML = categories.map(cat => 
+        `<button class="filter-btn ${cat === 'All' ? 'active' : ''}" data-category="${cat}">${escapeHtml(cat)}</button>`
+    ).join('');
+    
+    renderList();
+    setupFilters();
+});
+
+loadBanners();
+
+</script>
+</body>
+</html>
